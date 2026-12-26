@@ -63,15 +63,15 @@
     <p class="meta">
       <strong>App:</strong> Talking Stopwatch (<code>com.onlysf.talkingstopwatch</code>)<br />
       <strong>Effective Date:</strong> December 26, 2026<br />
-      <strong>Last Updated:</strong> December 26, 2026
+      <strong>Last Updated:</strong> December 27, 2026
     </p>
 
     <div class="note">
-      <strong>Summary:</strong> Talking Stopwatch works 100% offline for timing, lap analytics, saved history, CSV/text export, and multi-language voice announcements across 15 bundled languages. We do not require accounts, run developer servers, or collect personal information directly. When the device is online and consent allows, Google AdMob may process limited advertising data as described below.
+      <strong>Summary:</strong> Talking Stopwatch works 100% offline for timing, lap analytics, saved history, CSV/text export, and multi-language voice announcements across 15 bundled languages. We do not require accounts, run developer servers, or collect personal information directly. When the device is online and consent allows, Google AdMob may process limited advertising data as described below. Optional &ldquo;Remove Ads&rdquo; subscriptions are processed exclusively by Google Play Billing and disable ads when active.
     </div>
 
     <h2>1. Information We Do Not Collect</h2>
-    <p>We do <strong>not</strong> collect, transmit, or sell your name, email address, phone number, contacts, photos, microphone audio, precise or approximate GPS location, or stopwatch history. The app does not include user accounts or developer-operated cloud storage.</p>
+    <p>We do <strong>not</strong> collect, transmit, or sell your name, email address, phone number, contacts, photos, microphone audio, precise or approximate GPS location, or stopwatch history. The app does not include user accounts or developer-operated cloud storage. Payment and billing details (such as credit cards, bank accounts, or billing addresses) are processed exclusively by Google Play and are never received or stored by the developer.</p>
 
     <h2>2. Data Stored Locally on Your Device</h2>
     <p>All stopwatch data created while using Talking Stopwatch stays strictly on your device:</p>
@@ -79,6 +79,8 @@
       <li><strong>Saved Sessions &amp; Laps:</strong> Stored locally in an on-device Room SQLite database (<code>stopwatch_sessions</code> and <code>lap_records</code> tables), including title, optional note, timestamp, elapsed time, and lap splits.</li>
       <li><strong>App Preferences:</strong> Stored locally via Jetpack DataStore Preferences (<code>talking_stopwatch_settings</code>), including selected language, voice settings, intervals, theme, time format, and control toggles.</li>
       <li><strong>Temporary Export Files:</strong> When you tap <em>Export CSV</em>, a temporary <code>.csv</code> file is written to the app cache directory (<code>cache/exports/</code>) and shared solely with the app you select through Android's Share Sheet (<code>FileProvider</code>).</li>
+      <li><strong>Active Run Recovery File:</strong> A small temporary file (<code>active_run</code> in Android's <code>noBackupFilesDir</code>, excluded from cloud backup) stores only the unfinished stopwatch timestamps and laps so an active run survives Android closing the app. It is deleted automatically when the stopwatch is reset.</li>
+      <li><strong>Subscription Status Cache:</strong> A local <code>SharedPreferences</code> flag (<code>ad_free</code>) stores only whether ads are currently removed so active subscribers continue seeing no ads while offline or while Google Play Billing reconnects.</li>
       <li><strong>Offline Voice Packs:</strong> All 15 spoken language packs and sound effects are bundled inside the app package. No audio is recorded, and no speech requests are sent over the internet.</li>
     </ul>
 
@@ -96,12 +98,20 @@
     <p>To keep the app free, Talking Stopwatch integrates the <strong>Google Mobile Ads SDK (AdMob)</strong> and the <strong>Google User Messaging Platform (UMP) SDK</strong>:</p>
     <ul>
       <li><strong>Offline Degradation:</strong> When your device is offline or consent has not been granted, ad requests are skipped and banner containers collapse cleanly. Ads never interrupt an active stopwatch.</li>
+      <li><strong>Ad-Free Subscription:</strong> Users may optionally remove ads with the weekly &ldquo;Remove Ads&rdquo; subscription. While an active subscription is in place, Google AdMob ad requests and UMP consent prompts are skipped.</li>
       <li><strong>Data Processed by Google AdMob:</strong> When online and permitted by your consent settings, Google and its advertising partners may collect or process the Android Advertising ID (<code>AD_ID</code>), IP address (used for coarse region/fraud prevention), device/app information, and ad interaction diagnostics to serve and measure ads.</li>
       <li><strong>Consent Management (EEA, UK, Switzerland &amp; Applicable US States):</strong> The UMP SDK gathers consent choices before requesting ads. When required by law in your region, a <strong>Privacy / Ad Consent Options</strong> row appears automatically inside <em>Settings &rarr; Privacy &amp; About</em> so you can review or withdraw consent at any time.</li>
       <li><strong>Google Privacy Information:</strong> Learn how Google uses data from apps that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>.</li>
     </ul>
 
-    <h2>5. Android Permissions Used</h2>
+    <h2>5. In-App Subscriptions (Google Play Billing)</h2>
+    <p>Talking Stopwatch offers an optional weekly &ldquo;Remove Ads&rdquo; subscription (<code>remove_ads_weekly</code>) that is sold, billed, verified, and restored exclusively through the <strong>Google Play Billing Library</strong>:</p>
+    <ul>
+      <li><strong>Payment Processing:</strong> Google Play processes purchase history and payment transactions under Google's Privacy Policy (<a href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a>). The developer never receives or stores your card, bank, or billing address details.</li>
+      <li><strong>Entitlement Queries:</strong> The app only queries Google Play for active entitlement status (<code>PURCHASED</code> / <code>PENDING</code>) and localized pricing so ad-free access can be unlocked, restored, or kept accurate.</li>
+    </ul>
+
+    <h2>6. Android Permissions Used</h2>
     <table>
       <thead>
         <tr>
@@ -123,31 +133,39 @@
           <td>Provides optional haptic feedback for controls and target goal milestones.</td>
         </tr>
         <tr>
+          <td><code>WAKE_LOCK</code></td>
+          <td>Keeps CPU timing and offline spoken announcements reliable while an active stopwatch runs with the screen off.</td>
+        </tr>
+        <tr>
           <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
-          <td>Used solely to check connectivity and load optional Google AdMob ads / UMP consent forms. Never required for timing or voice features.</td>
+          <td>Used for optional Google AdMob ads / UMP consent forms and optional Google Play Billing subscription purchases, restoration, and status checks. Never required for core timing or offline voice features.</td>
         </tr>
         <tr>
           <td><code>com.google.android.gms.permission.AD_ID</code></td>
           <td>Used by Google Mobile Ads SDK (when consented and online) for ad serving, frequency capping, and fraud prevention.</td>
         </tr>
+        <tr>
+          <td><code>com.android.vending.BILLING</code></td>
+          <td>Merged by the Google Play Billing Library to support optional &ldquo;Remove Ads&rdquo; in-app subscription purchases and status verification.</td>
+        </tr>
       </tbody>
     </table>
-    <p>Note: Transitive AndroidX/AdMob library permissions (such as <code>WAKE_LOCK</code> and Privacy Sandbox <code>ACCESS_ADSERVICES_*</code> permissions) may appear in the merged manifest as part of the standard Google Mobile Ads SDK.</p>
+    <p>Note: Transitive Google Mobile Ads / AndroidX library permissions (such as Privacy Sandbox <code>ACCESS_ADSERVICES_*</code> permissions) may appear in the merged manifest as part of the standard Google Mobile Ads SDK.</p>
 
-    <h2>6. Data Retention &amp; Deletion</h2>
+    <h2>7. Data Retention &amp; Deletion</h2>
     <ul>
       <li><strong>Individual Sessions:</strong> Delete any saved session and its laps directly from the <em>History</em> tab inside the app.</li>
       <li><strong>All App Data:</strong> Clear all local sessions, notes, and settings via Android <em>Settings &rarr; Apps &rarr; Talking Stopwatch &rarr; Storage &rarr; Clear storage</em>, or by uninstalling the app.</li>
       <li><strong>Advertising ID:</strong> You can reset or delete your Android Advertising ID anytime in Android <em>Settings &rarr; Privacy &rarr; Ads</em> (or <em>Settings &rarr; Google &rarr; Ads</em>).</li>
     </ul>
 
-    <h2>7. Children's Privacy</h2>
+    <h2>8. Children's Privacy</h2>
     <p>Talking Stopwatch is a general-audience utility app and is not directed to children under 13 (or the applicable minimum age in your jurisdiction). We do not knowingly collect personal information from children.</p>
 
-    <h2>8. Changes to This Policy</h2>
+    <h2>9. Changes to This Policy</h2>
     <p>We may update this Privacy Policy from time to time to reflect app updates or regulatory requirements. The latest version will always be posted at this page with an updated effective date.</p>
 
-    <h2>9. Contact Us</h2>
+    <h2>10. Contact Us</h2>
     <p>If you have any questions about this Privacy Policy, please contact us at:<br />
       <strong>Email:</strong> <a href="mailto:sfapps.help@gmail.com">sfapps.help@gmail.com</a>
     </p>

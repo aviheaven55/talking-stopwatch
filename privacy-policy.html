@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Talking Stopwatch</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #475569;
+      --accent: #00796b;
+      --border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141a;
+        --surface: #161d26;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #4db6ac;
+        --border: #263140;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 28px auto;
+      padding: 28px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; }
+    h2 { margin-top: 28px; font-size: 1.2rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { color: var(--text); }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg); }
+    .note {
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--bg);
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+    footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <strong>App:</strong> Talking Stopwatch (<code>com.onlysf.talkingstopwatch</code>)<br />
+      <strong>Effective Date:</strong> December 26, 2026<br />
+      <strong>Last Updated:</strong> December 26, 2026
+    </p>
+
+    <div class="note">
+      <strong>Summary:</strong> Talking Stopwatch works 100% offline for timing, lap analytics, saved history, CSV/text export, and multi-language voice announcements across 15 bundled languages. We do not require accounts, run developer servers, or collect personal information directly. When the device is online and consent allows, Google AdMob may process limited advertising data as described below.
+    </div>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>We do <strong>not</strong> collect, transmit, or sell your name, email address, phone number, contacts, photos, microphone audio, precise or approximate GPS location, or stopwatch history. The app does not include user accounts or developer-operated cloud storage.</p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>All stopwatch data created while using Talking Stopwatch stays strictly on your device:</p>
+    <ul>
+      <li><strong>Saved Sessions &amp; Laps:</strong> Stored locally in an on-device Room SQLite database (<code>stopwatch_sessions</code> and <code>lap_records</code> tables), including title, optional note, timestamp, elapsed time, and lap splits.</li>
+      <li><strong>App Preferences:</strong> Stored locally via Jetpack DataStore Preferences (<code>talking_stopwatch_settings</code>), including selected language, voice settings, intervals, theme, time format, and control toggles.</li>
+      <li><strong>Temporary Export Files:</strong> When you tap <em>Export CSV</em>, a temporary <code>.csv</code> file is written to the app cache directory (<code>cache/exports/</code>) and shared solely with the app you select through Android's Share Sheet (<code>FileProvider</code>).</li>
+      <li><strong>Offline Voice Packs:</strong> All 15 spoken language packs and sound effects are bundled inside the app package. No audio is recorded, and no speech requests are sent over the internet.</li>
+    </ul>
+
+    <h2>3. Offline First-Launch Language Detection</h2>
+    <p>On first launch only, Talking Stopwatch chooses a convenient initial language completely offline using local device signals in this fallback order:</p>
+    <ol>
+      <li><code>TelephonyManager.simCountryIso</code> (2-letter country code; does <strong>not</strong> require <code>READ_PHONE_STATE</code>)</li>
+      <li><code>TelephonyManager.networkCountryIso</code></li>
+      <li>Device time zone ID (<code>TimeZone.getDefault().id</code>)</li>
+      <li>System locale (<code>Locale.getDefault()</code>), defaulting to English</li>
+    </ol>
+    <p>These signals are processed strictly in memory to pick the starting language, saved only in local DataStore preferences, and never transmitted off your device. You may change your app or voice language at any time in Settings.</p>
+
+    <h2>4. Advertising &amp; Consent (Google AdMob &amp; UMP)</h2>
+    <p>To keep the app free, Talking Stopwatch integrates the <strong>Google Mobile Ads SDK (AdMob)</strong> and the <strong>Google User Messaging Platform (UMP) SDK</strong>:</p>
+    <ul>
+      <li><strong>Offline Degradation:</strong> When your device is offline or consent has not been granted, ad requests are skipped and banner containers collapse cleanly. Ads never interrupt an active stopwatch.</li>
+      <li><strong>Data Processed by Google AdMob:</strong> When online and permitted by your consent settings, Google and its advertising partners may collect or process the Android Advertising ID (<code>AD_ID</code>), IP address (used for coarse region/fraud prevention), device/app information, and ad interaction diagnostics to serve and measure ads.</li>
+      <li><strong>Consent Management (EEA, UK, Switzerland &amp; Applicable US States):</strong> The UMP SDK gathers consent choices before requesting ads. When required by law in your region, a <strong>Privacy / Ad Consent Options</strong> row appears automatically inside <em>Settings &rarr; Privacy &amp; About</em> so you can review or withdraw consent at any time.</li>
+      <li><strong>Google Privacy Information:</strong> Learn how Google uses data from apps that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>.</li>
+    </ul>
+
+    <h2>5. Android Permissions Used</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td>
+          <td>Keeps user-initiated precision timing and offline spoken time announcements running when the app is backgrounded or the screen is off.</td>
+        </tr>
+        <tr>
+          <td><code>POST_NOTIFICATIONS</code></td>
+          <td>Shows the live stopwatch notification and quick Pause/Resume, Lap, Reset, and Mute controls (optional; app works even if denied).</td>
+        </tr>
+        <tr>
+          <td><code>VIBRATE</code></td>
+          <td>Provides optional haptic feedback for controls and target goal milestones.</td>
+        </tr>
+        <tr>
+          <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+          <td>Used solely to check connectivity and load optional Google AdMob ads / UMP consent forms. Never required for timing or voice features.</td>
+        </tr>
+        <tr>
+          <td><code>com.google.android.gms.permission.AD_ID</code></td>
+          <td>Used by Google Mobile Ads SDK (when consented and online) for ad serving, frequency capping, and fraud prevention.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Note: Transitive AndroidX/AdMob library permissions (such as <code>WAKE_LOCK</code> and Privacy Sandbox <code>ACCESS_ADSERVICES_*</code> permissions) may appear in the merged manifest as part of the standard Google Mobile Ads SDK.</p>
+
+    <h2>6. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>Individual Sessions:</strong> Delete any saved session and its laps directly from the <em>History</em> tab inside the app.</li>
+      <li><strong>All App Data:</strong> Clear all local sessions, notes, and settings via Android <em>Settings &rarr; Apps &rarr; Talking Stopwatch &rarr; Storage &rarr; Clear storage</em>, or by uninstalling the app.</li>
+      <li><strong>Advertising ID:</strong> You can reset or delete your Android Advertising ID anytime in Android <em>Settings &rarr; Privacy &rarr; Ads</em> (or <em>Settings &rarr; Google &rarr; Ads</em>).</li>
+    </ul>
+
+    <h2>7. Children's Privacy</h2>
+    <p>Talking Stopwatch is a general-audience utility app and is not directed to children under 13 (or the applicable minimum age in your jurisdiction). We do not knowingly collect personal information from children.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time to reflect app updates or regulatory requirements. The latest version will always be posted at this page with an updated effective date.</p>
+
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy, please contact us at:<br />
+      <strong>Email:</strong> <a href="mailto:sfapps.help@gmail.com">sfapps.help@gmail.com</a>
+    </p>
+
+    <footer>
+      <a href="index.html">Legal Home</a> &middot; <a href="terms-of-use.html">Terms of Use</a>
+    </footer>
+  </main>
+</body>
+</html>
